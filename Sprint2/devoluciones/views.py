@@ -1,9 +1,13 @@
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views import View
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
 import json
 from .services import ServicioDevoluciones
 
+
+@method_decorator(csrf_exempt, name="dispatch")
 class ProcesarDevolucionView(View):
     def post(self, request):
         data = json.loads(request.body.decode("utf-8"))
